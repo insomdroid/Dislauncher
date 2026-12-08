@@ -368,11 +368,11 @@ internal fun AppsScreen(
                             onDismissRequest = { selectedApp = null }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Open") },
+                                text = { Text("Open", color = MaterialTheme.colorScheme.onSurface) },
                                 onClick = { selectedApp = null; onLaunch(app) }
                             )
                             DropdownMenuItem(
-                                text = { Text("Rename") },
+                                text = { Text("Rename", color = MaterialTheme.colorScheme.onSurface) },
                                 onClick = {
                                     renameValue = app.label
                                     renamingApp = app
@@ -381,20 +381,20 @@ internal fun AppsScreen(
                             )
                             DropdownMenuItem(
                                 text = {
-                                    Text(if (app.packageName in favorites) "Remove from favourites" else "Add to favourites")
+                                    Text(if (app.packageName in favorites) "Remove from favourites" else "Add to favourites", color = MaterialTheme.colorScheme.onSurface)
                                 },
                                 onClick = { selectedApp = null; onToggleFavorite(app.packageName) }
                             )
                             DropdownMenuItem(
-                                text = { Text("Add to Folders") },
+                                text = { Text("Add to Folders", color = MaterialTheme.colorScheme.onSurface) },
                                 onClick = { selectedFolderApp = app; selectedApp = null }
                             )
                             DropdownMenuItem(
-                                text = { Text("Hide from launcher") },
+                                text = { Text("Hide from launcher", color = MaterialTheme.colorScheme.onSurface) },
                                 onClick = { selectedApp = null; onToggleHidden(app.packageName) }
                             )
                             DropdownMenuItem(
-                                text = { Text("App info") },
+                                text = { Text("App info", color = MaterialTheme.colorScheme.onSurface) },
                                 onClick = {
                                     selectedApp = null
                                     openApplicationInfo(context, app)
@@ -402,7 +402,7 @@ internal fun AppsScreen(
                             )
                             if (!app.isSystem) {
                                 DropdownMenuItem(
-                                    text = { Text("Uninstall") },
+                                    text = { Text("Uninstall", color = MaterialTheme.colorScheme.onSurface) },
                                     onClick = {
                                         selectedApp = null
                                         requestUninstall(context, app)
