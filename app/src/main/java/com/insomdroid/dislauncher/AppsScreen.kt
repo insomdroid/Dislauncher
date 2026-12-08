@@ -45,6 +45,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenuItemDefaults
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -364,14 +365,21 @@ internal fun AppsScreen(
                             )
                         }
                         DropdownMenu(
+                            containerColor = MaterialTheme.colorScheme.surface,
                             expanded = selectedApp?.packageName == app.packageName,
                             onDismissRequest = { selectedApp = null }
                         ) {
                             DropdownMenuItem(
+                                colors = DropdownMenuItemDefaults.colors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("Open") },
                                 onClick = { selectedApp = null; onLaunch(app) }
                             )
                             DropdownMenuItem(
+                                colors = DropdownMenuItemDefaults.colors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("Rename") },
                                 onClick = {
                                     renameValue = app.label
@@ -380,20 +388,32 @@ internal fun AppsScreen(
                                 }
                             )
                             DropdownMenuItem(
+                                colors = DropdownMenuItemDefaults.colors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = {
                                     Text(if (app.packageName in favorites) "Remove from favourites" else "Add to favourites")
                                 },
                                 onClick = { selectedApp = null; onToggleFavorite(app.packageName) }
                             )
                             DropdownMenuItem(
+                                colors = DropdownMenuItemDefaults.colors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("Add to Folders") },
                                 onClick = { selectedFolderApp = app; selectedApp = null }
                             )
                             DropdownMenuItem(
+                                colors = DropdownMenuItemDefaults.colors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("Hide from launcher") },
                                 onClick = { selectedApp = null; onToggleHidden(app.packageName) }
                             )
                             DropdownMenuItem(
+                                colors = DropdownMenuItemDefaults.colors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("App info") },
                                 onClick = {
                                     selectedApp = null
@@ -402,6 +422,9 @@ internal fun AppsScreen(
                             )
                             if (!app.isSystem) {
                                 DropdownMenuItem(
+                                    colors = DropdownMenuItemDefaults.colors(
+                                        textColor = MaterialTheme.colorScheme.onSurface
+                                    ),
                                     text = { Text("Uninstall") },
                                     onClick = {
                                         selectedApp = null
