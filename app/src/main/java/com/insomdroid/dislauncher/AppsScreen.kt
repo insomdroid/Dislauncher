@@ -1,6 +1,8 @@
 package com.insomdroid.dislauncher
 
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -363,16 +365,21 @@ internal fun AppsScreen(
                                     .padding(start = if (preferences.showAppIcons) 0.dp else 20.dp)
                             )
                         }
+                        val longPressMenuTextColor = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) {
+                            Color(0xFF111111)
+                        } else {
+                            Color(0xFFF2F2F2)
+                        }
                         DropdownMenu(
                             expanded = selectedApp?.packageName == app.packageName,
                             onDismissRequest = { selectedApp = null }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Open", color = MaterialTheme.colorScheme.onSurface) },
+                                text = { Text("Open", color = longPressMenuTextColor) },
                                 onClick = { selectedApp = null; onLaunch(app) }
                             )
                             DropdownMenuItem(
-                                text = { Text("Rename", color = MaterialTheme.colorScheme.onSurface) },
+                                text = { Text("Rename", color = longPressMenuTextColor) },
                                 onClick = {
                                     renameValue = app.label
                                     renamingApp = app
@@ -381,20 +388,20 @@ internal fun AppsScreen(
                             )
                             DropdownMenuItem(
                                 text = {
-                                    Text(if (app.packageName in favorites) "Remove from favourites" else "Add to favourites", color = MaterialTheme.colorScheme.onSurface)
+                                    Text(if (app.packageName in favorites) "Remove from favourites" else "Add to favourites", color = longPressMenuTextColor)
                                 },
                                 onClick = { selectedApp = null; onToggleFavorite(app.packageName) }
                             )
                             DropdownMenuItem(
-                                text = { Text("Add to Folders", color = MaterialTheme.colorScheme.onSurface) },
+                                text = { Text("Add to Folders", color = longPressMenuTextColor) },
                                 onClick = { selectedFolderApp = app; selectedApp = null }
                             )
                             DropdownMenuItem(
-                                text = { Text("Hide from launcher", color = MaterialTheme.colorScheme.onSurface) },
+                                text = { Text("Hide from launcher", color = longPressMenuTextColor) },
                                 onClick = { selectedApp = null; onToggleHidden(app.packageName) }
                             )
                             DropdownMenuItem(
-                                text = { Text("App info", color = MaterialTheme.colorScheme.onSurface) },
+                                text = { Text("App info", color = longPressMenuTextColor) },
                                 onClick = {
                                     selectedApp = null
                                     openApplicationInfo(context, app)
@@ -402,7 +409,7 @@ internal fun AppsScreen(
                             )
                             if (!app.isSystem) {
                                 DropdownMenuItem(
-                                    text = { Text("Uninstall", color = MaterialTheme.colorScheme.onSurface) },
+                                    text = { Text("Uninstall", color = longPressMenuTextColor) },
                                     onClick = {
                                         selectedApp = null
                                         requestUninstall(context, app)
