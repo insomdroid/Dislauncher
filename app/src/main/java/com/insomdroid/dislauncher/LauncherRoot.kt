@@ -819,7 +819,6 @@ internal fun DislauncherRoot() {
                 val pageColorScheme = wallpaperForeground?.let { foreground ->
                     MaterialTheme.colorScheme.copy(
                         onBackground = foreground,
-                        onSurface = foreground,
                         onSurfaceVariant = foreground.copy(alpha = 0.78f)
                     )
                 } ?: MaterialTheme.colorScheme
