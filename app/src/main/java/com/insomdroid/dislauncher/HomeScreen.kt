@@ -31,7 +31,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.DropdownMenuItemDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -442,17 +441,11 @@ internal fun HomeScreen(
                             onDismissRequest = { selectedFavoriteMenu = null }
                         ) {
                             DropdownMenuItem(
-                                colors = DropdownMenuItemDefaults.colors(
-                                    textColor = MaterialTheme.colorScheme.onSurface
-                                ),
                                 text = { Text("Open") },
                                 onClick = { selectedFavoriteMenu = null; app?.let(onLaunch) }
                             )
                             if (app != null) {
                                 DropdownMenuItem(
-                                    colors = DropdownMenuItemDefaults.colors(
-                                        textColor = MaterialTheme.colorScheme.onSurface
-                                    ),
                                     text = { Text("Rename") },
                                     onClick = {
                                         favoriteRenameValue = app.label
@@ -461,9 +454,6 @@ internal fun HomeScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    colors = DropdownMenuItemDefaults.colors(
-                                        textColor = MaterialTheme.colorScheme.onSurface
-                                    ),
                                     text = { Text("Remove from Favourites") },
                                     onClick = {
                                         selectedFavoriteMenu = null
@@ -472,9 +462,6 @@ internal fun HomeScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    colors = DropdownMenuItemDefaults.colors(
-                                        textColor = MaterialTheme.colorScheme.onSurface
-                                    ),
                                     text = { Text("Move") },
                                     onClick = {
                                         selectedFavoriteMenu = null
@@ -482,9 +469,6 @@ internal fun HomeScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    colors = DropdownMenuItemDefaults.colors(
-                                        textColor = MaterialTheme.colorScheme.onSurface
-                                    ),
                                     text = { Text("App info") },
                                     onClick = {
                                         selectedFavoriteMenu = null
@@ -494,9 +478,6 @@ internal fun HomeScreen(
                                 )
                                 if (!app.isSystem) {
                                     DropdownMenuItem(
-                                        colors = DropdownMenuItemDefaults.colors(
-                                            textColor = MaterialTheme.colorScheme.onSurface
-                                        ),
                                         text = { Text("Uninstall") },
                                         onClick = {
                                             selectedFavoriteMenu = null
