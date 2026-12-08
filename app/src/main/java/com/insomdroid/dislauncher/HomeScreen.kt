@@ -1,6 +1,8 @@
 package com.insomdroid.dislauncher
 
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -435,17 +437,22 @@ internal fun HomeScreen(
                         )
                     }
                     Box {
+                        val longPressMenuTextColor = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) {
+                            Color(0xFF111111)
+                        } else {
+                            Color(0xFFF2F2F2)
+                        }
                         DropdownMenu(
                             expanded = selectedFavoriteMenu == itemId,
                             onDismissRequest = { selectedFavoriteMenu = null }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Open", color = MaterialTheme.colorScheme.onSurface) },
+                                text = { Text("Open", color = longPressMenuTextColor) },
                                 onClick = { selectedFavoriteMenu = null; app?.let(onLaunch) }
                             )
                             if (app != null) {
                                 DropdownMenuItem(
-                                    text = { Text("Rename", color = MaterialTheme.colorScheme.onSurface) },
+                                    text = { Text("Rename", color = longPressMenuTextColor) },
                                     onClick = {
                                         favoriteRenameValue = app.label
                                         renamingFavorite = app
@@ -453,7 +460,7 @@ internal fun HomeScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Remove from Favourites", color = MaterialTheme.colorScheme.onSurface) },
+                                    text = { Text("Remove from Favourites", color = longPressMenuTextColor) },
                                     onClick = {
                                         selectedFavoriteMenu = null
                                         movingFavoriteId = null
@@ -461,14 +468,14 @@ internal fun HomeScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Move", color = MaterialTheme.colorScheme.onSurface) },
+                                    text = { Text("Move", color = longPressMenuTextColor) },
                                     onClick = {
                                         selectedFavoriteMenu = null
                                         movingFavoriteId = itemId
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("App info", color = MaterialTheme.colorScheme.onSurface) },
+                                    text = { Text("App info", color = longPressMenuTextColor) },
                                     onClick = {
                                         selectedFavoriteMenu = null
                                         movingFavoriteId = null
@@ -477,7 +484,7 @@ internal fun HomeScreen(
                                 )
                                 if (!app.isSystem) {
                                     DropdownMenuItem(
-                                        text = { Text("Uninstall", color = MaterialTheme.colorScheme.onSurface) },
+                                        text = { Text("Uninstall", color = longPressMenuTextColor) },
                                         onClick = {
                                             selectedFavoriteMenu = null
                                             movingFavoriteId = null
