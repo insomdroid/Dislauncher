@@ -364,7 +364,6 @@ internal fun AppsScreen(
                             )
                         }
                         DropdownMenu(
-                            containerColor = MaterialTheme.colorScheme.surface,
                             expanded = selectedApp?.packageName == app.packageName,
                             onDismissRequest = { selectedApp = null }
                         ) {
