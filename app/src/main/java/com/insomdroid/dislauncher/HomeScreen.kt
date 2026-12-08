@@ -436,7 +436,6 @@ internal fun HomeScreen(
                     }
                     Box {
                         DropdownMenu(
-                            containerColor = MaterialTheme.colorScheme.surface,
                             expanded = selectedFavoriteMenu == itemId,
                             onDismissRequest = { selectedFavoriteMenu = null }
                         ) {
