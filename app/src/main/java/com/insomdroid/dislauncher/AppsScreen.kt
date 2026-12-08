@@ -48,6 +48,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -368,10 +369,16 @@ internal fun AppsScreen(
                             onDismissRequest = { selectedApp = null }
                         ) {
                             DropdownMenuItem(
+                                colors = MenuDefaults.itemColors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("Open") },
                                 onClick = { selectedApp = null; onLaunch(app) }
                             )
                             DropdownMenuItem(
+                                colors = MenuDefaults.itemColors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("Rename") },
                                 onClick = {
                                     renameValue = app.label
@@ -380,20 +387,32 @@ internal fun AppsScreen(
                                 }
                             )
                             DropdownMenuItem(
+                                colors = MenuDefaults.itemColors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = {
                                     Text(if (app.packageName in favorites) "Remove from favourites" else "Add to favourites")
                                 },
                                 onClick = { selectedApp = null; onToggleFavorite(app.packageName) }
                             )
                             DropdownMenuItem(
+                                colors = MenuDefaults.itemColors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("Add to Folders") },
                                 onClick = { selectedFolderApp = app; selectedApp = null }
                             )
                             DropdownMenuItem(
+                                colors = MenuDefaults.itemColors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("Hide from launcher") },
                                 onClick = { selectedApp = null; onToggleHidden(app.packageName) }
                             )
                             DropdownMenuItem(
+                                colors = MenuDefaults.itemColors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                 text = { Text("App info") },
                                 onClick = {
                                     selectedApp = null
@@ -402,6 +421,9 @@ internal fun AppsScreen(
                             )
                             if (!app.isSystem) {
                                 DropdownMenuItem(
+                                colors = MenuDefaults.itemColors(
+                                    textColor = MaterialTheme.colorScheme.onSurface
+                                ),
                                     text = { Text("Uninstall") },
                                     onClick = {
                                         selectedApp = null
