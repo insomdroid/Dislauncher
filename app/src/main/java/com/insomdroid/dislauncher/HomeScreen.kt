@@ -440,12 +440,12 @@ internal fun HomeScreen(
                             onDismissRequest = { selectedFavoriteMenu = null }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Open") },
+                                text = { Text("Open", color = MaterialTheme.colorScheme.onSurface) },
                                 onClick = { selectedFavoriteMenu = null; app?.let(onLaunch) }
                             )
                             if (app != null) {
                                 DropdownMenuItem(
-                                    text = { Text("Rename") },
+                                    text = { Text("Rename", color = MaterialTheme.colorScheme.onSurface) },
                                     onClick = {
                                         favoriteRenameValue = app.label
                                         renamingFavorite = app
@@ -453,7 +453,7 @@ internal fun HomeScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Remove from Favourites") },
+                                    text = { Text("Remove from Favourites", color = MaterialTheme.colorScheme.onSurface) },
                                     onClick = {
                                         selectedFavoriteMenu = null
                                         movingFavoriteId = null
@@ -461,14 +461,14 @@ internal fun HomeScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Move") },
+                                    text = { Text("Move", color = MaterialTheme.colorScheme.onSurface) },
                                     onClick = {
                                         selectedFavoriteMenu = null
                                         movingFavoriteId = itemId
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("App info") },
+                                    text = { Text("App info", color = MaterialTheme.colorScheme.onSurface) },
                                     onClick = {
                                         selectedFavoriteMenu = null
                                         movingFavoriteId = null
@@ -477,7 +477,7 @@ internal fun HomeScreen(
                                 )
                                 if (!app.isSystem) {
                                     DropdownMenuItem(
-                                        text = { Text("Uninstall") },
+                                        text = { Text("Uninstall", color = MaterialTheme.colorScheme.onSurface) },
                                         onClick = {
                                             selectedFavoriteMenu = null
                                             movingFavoriteId = null
